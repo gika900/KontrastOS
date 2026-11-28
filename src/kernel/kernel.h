@@ -1,0 +1,3 @@
+#pragma once
+#include <stdint.h>
+extern "C" void kernel_main();

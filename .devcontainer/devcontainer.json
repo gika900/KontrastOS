@@ -1,0 +1,5 @@
+{
+  "name": "KontrastOS Dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y build-essential nasm grub-pc-bin xorriso qemu-system-x86 gdb mtools"
+}
