@@ -12,7 +12,7 @@
 
 ## ⬇️ Download
 
-**[⬇️ Download KontrastOS v0.4 ISO (Release)](https://github.com/YOUR-USERNAME/KontrastOS/releases/download/v0.4/kontrastos.iso)**
+**[⬇️ Download KontrastOS v0.4 ISO (Release)](https://github.com/gika900/KontrastOS/releases/tag/v0.4)**
 
 > Replace `YOUR-USERNAME` with your 【entity-GitHub¦canonical_name=GitHub】 username.
 > No build needed — just download and boot in your VM.
