@@ -1,4 +1,8 @@
-# 🟦 KontrastOS
+# 🟦 KontrastOS 
+
+
+# <img src="icon.png" width="32" alt="KontrastOS"> KontrastOS
+
 
 > **A 32-bit OS built from scratch in C / C++ — with a real GUI, installer & setup.**
 
