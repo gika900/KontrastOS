@@ -1,0 +1,37 @@
+name: Build KontrastOS ISO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install live-build
+        run: |
+          sudo apt update
+          sudo apt install -y live-build debootstrap grub-pc-bin xorriso squashfs-tools
+      - name: Build ISO
+        run: |
+          mkdir -p kontrast-distro && cd kontrast-distro
+          sudo lb config --mode ubuntu --distribution noble --binary-images iso-hybrid --architecture amd64 --mirror-bootstrap http://archive.ubuntu.com/ubuntu/ --mirror-chroot http://archive.ubuntu.com/ubuntu/ --mirror-binary http://archive.ubuntu.com/ubuntu/ --bootappend-live "boot=live quiet splash" --iso-application "KontrastOS" --iso-publisher "KontrastOS" --iso-volume "KontrastOS v1.0"
+          echo "xorg
+          openbox
+          lightdm
+          [STRIPPED 77 bytes]" | sudo tee config/packages.chroot/kontrastos.list
+          sudo mkdir -p config/includes.chroot/PRL32
+          echo "KontrastOS System - PRL32" | sudo tee config/includes.chroot/PRL32/README.txt
+          sudo lb build
+          ls -lh *.iso
+          mv live-image-amd64.hybrid.iso kontrastos.iso
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: kontrastos.iso
+          path: kontrast-distro/kontrastos.iso
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          files: kontrast-distro/kontrastos.iso
