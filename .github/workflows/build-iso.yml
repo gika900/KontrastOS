@@ -15,7 +15,7 @@ jobs:
       - name: Build ISO
         run: |
           mkdir -p kontrast-distro && cd kontrast-distro
-          sudo lb config --mode ubuntu --distribution noble --binary-images iso-hybrid --architecture amd64 --mirror-bootstrap http://archive.ubuntu.com/ubuntu/ --mirror-chroot http://archive.ubuntu.com/ubuntu/ --mirror-binary http://archive.ubuntu.com/ubuntu/ --bootappend-live "boot=live quiet splash" --iso-application "KontrastOS" --iso-publisher "KontrastOS" --iso-volume "KontrastOS v1.0"
+          sudo lb config --mode ubuntu --distribution noble --binary-images iso-hybrid --bootloaders grub-pc,grub-efi --architecture amd64 --mirror-bootstrap http://archive.ubuntu.com/ubuntu/ --mirror-chroot http://archive.ubuntu.com/ubuntu/ --mirror-binary http://archive.ubuntu.com/ubuntu/ --bootappend-live "boot=live quiet splash" --iso-application "KontrastOS" --iso-publisher "KontrastOS" --iso-volume "KontrastOS v1.0"
           echo "xorg
           openbox
           lightdm
